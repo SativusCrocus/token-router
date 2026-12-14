@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>token-router — Cache-aware LLM routing</title>
+<meta name="description" content="Compare the cost of switching models and keeping a warm prompt cache. Run the Rust proxy on localhost and review local receipts.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap row">
+<a href="#top" class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fc511a"/><path d="M5 18h8l10-9h7M13 18l10 9h7M18 18h12" fill="none" stroke="white" stroke-width="3"/></svg>token-router</a>
+<nav><a href="#simulator">Simulator</a><a href="#start">Quickstart</a><a href="#artifacts">Receipts</a><a href="#pricing">Pricing</a></nav>
+<a class="button" href="https://github.com/SativusCrocus/token-router">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="hero">
+<div><small><i></i>Local LLM proxy &nbsp; / &nbsp; v0.1.0</small>
+<h1>Route smarter.<br>Keep the <em>cache.</em></h1>
+<p>Switch models when it costs less. Keep your warm prompt cache when it’s worth more. Test both paths on localhost with a Rust proxy.</p>
+<div class="actions"><a class="button primary" href="#start">Get started &nbsp; →</a><a class="button" href="#simulator">Try simulator ↓</a></div>
+</div>
+<figure><img src="flow.svg" alt="The SDK sends a request to the router. It can switch models or pin the cache and record costs in SQLite."><figcaption>Fig. 01 &nbsp; / &nbsp; Request flow <button id="motion">Pause motion</button></figcaption></figure>
+</section>
+<section id="simulator">
+<small>01 &nbsp; / &nbsp; Interactive model</small>
+<div class="row"><h2>Routing simulator</h2><div class="actions" id="presets"><button>Warm cache</button><button>Monthly fleet</button><button>Context limit</button></div></div>
+<div class="panel">
+<div class="controls">
+<label>Cached prefix <output for="prefix" id="p"></output><input type="range" id="prefix" min="0" max="150000" step="500" value="50000"></label>
+<label>Expected output <output for="tokens" id="t"></output><input type="range" id="tokens" min="1" max="256" value="125"></label>
+<label hidden>Monthly requests <output for="requests" id="r"></output><input type="range" id="requests" min="1000" max="500000" step="1000" value="100000"></label>
+<label hidden>Local offload <output for="offload" id="o"></output><input type="range" id="offload" max="100" value="15"></label>
+<p id="assumptions"></p>
+</div>
+<div class="result" aria-live="polite">
+<small id="metric"></small><h3 id="cost"></h3>
+<div id="bars"></div><p id="verdict"></p>
+</div></div>
+<details><summary>How the estimate works</summary>
+<p>These examples assume a simple turn with no new input. The first two use Opus → Sonnet and the context limit uses Sonnet → Haiku. The warm route pays cache read and output rates. Switching pays input and output rates. The router keeps the cache above the break-even point or when the target exceeds its context guard. Fleet estimates compare switching every request with routing the remote share. Local compute and effort changes are excluded.</p>
+<a href="https://github.com/SativusCrocus/token-router/blob/main/src/pricing.rs">Inspect the bundled rates ↗</a></details>
+</section>
+<section id="start"><small>02 &nbsp; / &nbsp; Quickstart</small><h2>Run it locally</h2>
+<p>Clone the <a href="https://github.com/SativusCrocus/token-router">repository</a> and open its root with Rust and Cargo installed. Start the proxy, then configure your client in a second terminal. Dry runs still send billable requests upstream.</p>
+<div class="actions" id="commands"><button>Start proxy</button><button>OpenAI</button><button>Anthropic</button><button>Inspect ledger</button></div>
+<div class="terminal row"><code id="command"></code><button id="copy">Copy</button></div></section>
+<section id="artifacts"><small>03 &nbsp; / &nbsp; Local ledger</small><h2>Cost receipts</h2>
+<div class="panel"><div id="drop"><h3>Import a summary</h3><p>Drop a ledger summary JSON here. Files stay in this browser. Maximum 1 MiB.</p>
+<input hidden type="file" id="file" accept=".json,application/json"><div class="actions"><button id="pick" class="primary">Select JSON</button><button id="sample">Use sample</button></div><p role="status" id="status"></p></div>
+<div><img id="receipt" alt="Cost receipt"><div class="actions"><a id="download" class="button" download="savings.svg">Download SVG ↓</a><button id="markdown">Copy Markdown</button></div></div></div>
+</section>
+<section id="pricing"><small>04 &nbsp; / &nbsp; Pricing</small><h2>From one machine to a team</h2>
+<div class="panel"><div><h3>Local · Free</h3><p>Run the proxy, review SQLite totals and export receipts. Provider usage is billed separately.</p><a href="#start">Set up locally →</a></div>
+<div><h3>Team FinOps · Preview</h3><p>Hourly rollups with a self-hosted Cloudflare Worker. Estimated at $29 per seat per month.</p><label>Seats <input type="number" id="seats" min="1" max="500" value="5"></label> <strong id="total"></strong></div></div></section>
+</main><footer class="wrap row">token-router &nbsp; / &nbsp; Rust + SQLite <a href="#top">Back to top ↑</a></footer>
+</body></html>
