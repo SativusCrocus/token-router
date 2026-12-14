@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+*.db
+*.db-shm
+*.db-wal
+savings.svg
+worker/node_modules
+worker/.wrangler
+.DS_Store
+
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.sqlite*
+ledger.json
