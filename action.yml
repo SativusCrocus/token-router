@@ -1,0 +1,46 @@
+name: 'token-router PR Cost Receipt'
+description: 'Idempotent GitHub PR cost-diff and KV-cache savings receipt powered by token-router'
+branding:
+  icon: 'dollar-sign'
+  color: 'green'
+
+inputs:
+  github-token:
+    description: 'GitHub token with pull-requests:write permission'
+    required: true
+    default: ${{ github.token }}
+  ledger-path:
+    description: 'Path to token-router SQLite metadata ledger'
+    required: false
+    default: ''
+  pr-number:
+    description: 'Pull request number (auto-detected from github.event.pull_request.number)'
+    required: false
+    default: ${{ github.event.pull_request.number }}
+  branch:
+    description: 'Optional git branch filter for PR-scoped metrics'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Post or update idempotent token-router PR receipt
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        PR_NUM: ${{ inputs.pr-number }}
+        BRANCH_FILTER: ${{ inputs.branch }}
+        TOKEN_ROUTER_DB: ${{ inputs.ledger-path }}
+      run: |
+        set -euo pipefail
+        export TOKEN_ROUTER_DB="${TOKEN_ROUTER_DB:-$HOME/.token-router/ledger.db}"
+        if [ -z "$PR_NUM" ]; then
+          echo "No pull request number detected; skipping PR receipt."
+          exit 0
+        fi
+        ARGS=(pr-comment --repo "$GITHUB_REPOSITORY" --pr "$PR_NUM")
+        if [ -n "$BRANCH_FILTER" ]; then
+          ARGS+=(--branch "$BRANCH_FILTER")
+        fi
+        token-router "${ARGS[@]}"

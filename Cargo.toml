@@ -1,0 +1,43 @@
+[package]
+name = "token-router"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-key-custody local AI cost and prompt-cache arbitrage proxy"
+license = "MIT"
+repository = "https://github.com/SativusCrocus/token-router"
+
+[lib]
+name = "token_router"
+path = "src/lib.rs"
+
+[[bin]]
+name = "token-router"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+axum = { version = "0.8", features = ["http2"] }
+blake3 = "1.5"
+bytes = "1.9"
+clap = { version = "4.5", features = ["derive", "env"] }
+crossbeam-channel = "0.5"
+dashmap = "6.1"
+futures-util = "0.3"
+http = "1.2"
+hyper = { version = "1.5", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream", "json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+simd-json = "0.14"
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["full"] }
+tokio-stream = "0.1"
+uuid = { version = "1.11", features = ["v4"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
