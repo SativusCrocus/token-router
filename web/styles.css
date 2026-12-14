@@ -69,3 +69,10 @@ figcaption{margin:0}
 }
 @media(prefers-reduced-motion:reduce){button,.button{transition:none}}
 [hidden]{display:none}
+.watch{display:inline-block;margin-top:22px;text-decoration:none;font-size:15px;font-weight:bold}
+.watch:hover{text-decoration:underline}
+video{display:block;width:100%;height:auto;background:#111714;border-radius:16px;margin:28px 0 16px}
+#walkthrough .row{font-size:14px}
+.transcript{max-width:760px;padding:48px 0}
+.transcript h1{font-size:clamp(36px,6vw,62px)}
+.transcript p{font-size:18px}

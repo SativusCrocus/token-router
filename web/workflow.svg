@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" fill="none" font-family="Arial,sans-serif">
+<title>Two routing decisions in enforcement mode</title>
+<desc>After classification, a short eligible request switches models. A second request with a long warm prefix keeps the original model. Each path goes to the provider and queues ledger metadata.</desc>
+<defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#39433e"/></pattern>
+ <linearGradient id="slate" x2="0" y2="1"><stop stop-color="#29322e"/><stop offset="1" stop-color="#1b221f"/></linearGradient>
+ <style>
+ .label{font: bold 16px monospace;letter-spacing:2px;fill:#bdc8c0}
+ .title{font-size:25px;font-weight:bold;fill:#fff}
+ .note{font-size:18px;fill:#c0cbc4}
+ .wire{stroke:#57655d;stroke-width:3}
+ .pulse{stroke-width:5;stroke-linecap:round;stroke-dasharray:12 110;animation:pass 9s linear infinite}
+ .first{animation:first 18s step-end infinite}
+ .next{animation:next 18s step-end infinite}
+ .meter{animation:meter 9s linear infinite;transform-origin:54px 465px}
+ .inspect{animation:inspect 9s linear infinite}
+ .write{animation:write 9s linear infinite}
+ @keyframes meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes first{0%{opacity:1}50%{opacity:0}}
+ @keyframes next{0%{opacity:0}50%{opacity:1}}
+ @keyframes inspect{0%,12%,41%,100%{opacity:0}18%,36%{opacity:1}}
+ @keyframes write{0%,78%,100%{opacity:0}85%,96%{opacity:1}}
+ @keyframes pass{0%{stroke-dashoffset:12}16%{stroke-dashoffset:-29}36%{stroke-dashoffset:-29}72%{stroke-dashoffset:-81}95%,100%{stroke-dashoffset:-103}}
+ @media(prefers-reduced-motion:reduce){.first,.next,.pulse,.meter,.inspect,.write{animation:none}.first,.next,.inspect,.write{opacity:0}}
+ </style>
+</defs>
+<rect width="1280" height="520" rx="26" fill="#111714"/>
+<rect width="1280" height="520" rx="26" fill="url(#dots)"/>
+<text class="label" x="54" y="58">TOKEN-ROUTER   /   ENFORCE MODE</text>
+<text class="label" x="1226" y="58" text-anchor="end">REQUEST → RESPONSE → METADATA</text>
+<g class="wire">
+<path id="a" pathLength="100" d="M140 254H430C530 254 512 151 620 151H775C886 151 849 254 976 254H1140"/>
+<path id="b" pathLength="100" d="M140 254H430C530 254 512 357 620 357H775C886 357 849 254 976 254H1140"/>
+</g>
+<g class="first"><use href="#a" class="pulse" stroke="#ff8653"/></g>
+<g class="next"><use href="#b" class="pulse" stroke="#8be7c4"/></g>
+<g fill="url(#slate)" stroke="#4b5750" stroke-width="1.5">
+<rect x="54" y="196" width="158" height="116" rx="16"/>
+<rect x="288" y="179" width="208" height="150" rx="16"/>
+<rect x="580" y="98" width="232" height="106" rx="16"/>
+<rect x="580" y="304" width="232" height="106" rx="16"/>
+<rect x="881" y="196" width="160" height="116" rx="16"/>
+<rect x="1101" y="196" width="130" height="116" rx="16"/>
+</g>
+<g stroke-width="3">
+<rect class="inspect" x="288" y="179" width="208" height="150" rx="16" stroke="#ffefe0"/>
+<rect class="first" x="580" y="98" width="232" height="106" rx="16" stroke="#ff8653"/>
+<rect class="next" x="580" y="304" width="232" height="106" rx="16" stroke="#8be7c4"/>
+<rect class="write" x="1101" y="196" width="130" height="116" rx="16" stroke="#fff"/>
+</g>
+<g text-anchor="middle">
+<g class="title">
+<text x="133" y="250">Client</text><text x="392" y="234">Rust proxy</text>
+<text x="696" y="146" fill="#ff9567">01   Switch</text><text x="696" y="352" fill="#8be7c4">02   Keep</text>
+<text x="961" y="250">Provider</text><text x="1166" y="250">SQLite</text>
+</g>
+<g class="note">
+<text x="133" y="280">SDK request</text><text x="392" y="264">Classify prompt</text><text x="392" y="290">Check prefix</text>
+<text x="696" y="178">Change model</text><text x="696" y="384">Lower effort</text>
+<text x="961" y="280">Response</text><text x="1166" y="280">Ledger</text>
+</g></g>
+<path d="M54 465H1226" stroke="#424c46" stroke-width="3"/>
+<g class="first" fill="#ff9567"><text x="54" y="418" font-size="21">A  /  Short eligible prompt</text><rect class="meter" x="54" y="463" width="1172" height="4"/></g>
+<g class="next" fill="#8be7c4"><text x="54" y="418" font-size="21">B  /  Long warm prefix</text><rect class="meter" x="54" y="463" width="1172" height="4"/></g>
+</svg>

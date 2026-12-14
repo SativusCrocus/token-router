@@ -1,0 +1,111 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.725
+Can switching to a cheaper model
+actually cost more?
+
+00:00:04.075 --> 00:00:05.567
+With a long conversation,
+
+00:00:05.567 --> 00:00:08.729
+a new model may need to read the entire
+prompt again.
+
+00:00:08.729 --> 00:00:12.308
+Token Router compares that cost with
+keeping the cache warm.
+
+00:00:12.658 --> 00:00:14.050
+Follow one request.
+
+00:00:14.050 --> 00:00:17.125
+The client sends it to a local Rust
+proxy,
+
+00:00:17.125 --> 00:00:21.225
+which checks complexity and looks for a
+familiar prefix.
+
+00:00:21.575 --> 00:00:25.043
+For a short prompt, the router can
+switch models.
+
+00:00:25.043 --> 00:00:26.741
+For a long, warm prefix,
+
+00:00:26.741 --> 00:00:30.350
+it can keep the model and lower the
+effort instead.
+
+00:00:30.700 --> 00:00:32.597
+After the provider responds,
+
+00:00:32.597 --> 00:00:35.850
+the proxy queues cost data for the
+local ledger.
+
+00:00:36.200 --> 00:00:39.901
+Try the simulator with fifty thousand
+cached tokens.
+
+00:00:39.901 --> 00:00:44.100
+In this example, keeping the cache
+costs about eight cents.
+
+00:00:44.100 --> 00:00:45.808
+Switching costs fifteen.
+
+00:00:46.158 --> 00:00:49.200
+Drag the prefix below five thousand
+tokens,
+
+00:00:49.200 --> 00:00:52.808
+and the decision flips. Now the switch
+makes sense.
+
+00:00:53.158 --> 00:00:55.812
+The context guard adds a second check.
+
+00:00:55.812 --> 00:01:00.142
+Here, the prompt exceeds the smaller
+model’s configured limit.
+
+00:01:00.492 --> 00:01:02.147
+Start in dry run mode.
+
+00:01:02.147 --> 00:01:05.835
+Your original request still goes to the
+provider,
+
+00:01:05.835 --> 00:01:07.642
+so normal charges apply.
+
+00:01:07.992 --> 00:01:10.634
+Point your client at the local address.
+
+00:01:10.634 --> 00:01:13.683
+Then check the ledger from a second
+terminal.
+
+00:01:14.033 --> 00:01:17.478
+Here’s one test request with a mock
+provider.
+
+00:01:17.478 --> 00:01:22.225
+In dry run mode, the ledger shows
+projected costs, not a bill.
+
+00:01:22.575 --> 00:01:26.805
+For a pull request, import a summary
+and copy the table,
+
+00:01:26.805 --> 00:01:30.808
+or download a receipt. These figures
+are sample data.
+
+00:01:31.158 --> 00:01:33.508
+Explore Token Router on GitHub.
+
+00:01:33.508 --> 00:01:38.433
+Start with a dry run, and check the
+numbers on your own workload.

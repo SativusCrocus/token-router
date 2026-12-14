@@ -4,6 +4,7 @@
 
 <h1 align="center">token-router</h1>
 <p align="center">
+  <a href="#product-tour">Product tour</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#routing-decisions">Routing decisions</a> ·
   <a href="#interactive-simulator">Simulator</a> ·
@@ -15,6 +16,14 @@ A cheaper model can make a conversation more expensive if it has to read a long 
 
 > [!IMPORTANT]
 > **Dry run is the default.** It forwards the original request body to the provider. Requests can incur charges. The catalogue is bundled with the code. Check model availability, rates and cache behaviour against your provider before enabling enforcement.
+
+## Product tour
+
+[![Watch the narrated token-router walkthrough with the simulator, local proxy and cost receipts](web/poster.jpg)](https://raw.githubusercontent.com/SativusCrocus/token-router/main/web/walkthrough.mp4)
+
+**[Watch or download the 1 min 39 sec tour](https://raw.githubusercontent.com/SativusCrocus/token-router/main/web/walkthrough.mp4)** · [English captions](web/captions.vtt) · [Transcript](docs/tour.md)
+
+Follow two requests, drag the cached prefix across the break-even point and inspect a dry-run receipt. The terminal example uses a local mock provider. The browser receipt uses illustrative data.
 
 ## Quickstart
 
@@ -45,6 +54,11 @@ Run an existing client that honours the relevant variable and uses `POST /v1/cha
 To apply routing decisions, stop the first process and restart it with `start --enforce`. This can change the model, effort and cache settings. Return to `--dry-run` to stop rewriting requests, or unset both base URLs and restart your client to bypass the proxy.
 
 ## Routing decisions
+
+![Animated request flow showing a short prompt switching models and a long warm prefix staying on the original model](web/workflow.svg)
+
+**Follow the orange path** for a short request that qualifies for a model switch. **Follow the mint path** for a long warm prefix that stays on the original model. Each pass shows an enforcement decision and the metadata queued for SQLite.
+
 
 For a simple turn with a **50,000-token warm prefix**, **125 output tokens** and no fresh input, the bundled Opus → Sonnet example gives the following estimates.
 

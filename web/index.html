@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>token-router — Cache-aware LLM routing</title>
 <meta name="description" content="Compare the cost of switching models and keeping a warm prompt cache. Run the Rust proxy on localhost and review local receipts.">
 <link rel="stylesheet" href="styles.css">
@@ -20,6 +20,7 @@
 <h1>Route smarter.<br>Keep the <em>cache.</em></h1>
 <p>Switch models when it costs less. Keep your warm prompt cache when it’s worth more. Test both paths on localhost with a Rust proxy.</p>
 <div class="actions"><a class="button primary" href="#start">Get started &nbsp; →</a><a class="button" href="#simulator">Try simulator ↓</a></div>
+<a class="watch" href="#walkthrough">▶ &nbsp; Watch the product tour</a>
 </div>
 <figure><img src="flow.svg" alt="The SDK sends a request to the router. It can switch models or pin the cache and record costs in SQLite."><figcaption>Fig. 01 &nbsp; / &nbsp; Request flow <button id="motion">Pause motion</button></figcaption></figure>
 </section>
@@ -41,6 +42,16 @@
 <details><summary>How the estimate works</summary>
 <p>These examples assume a simple turn with no new input. The first two use Opus → Sonnet and the context limit uses Sonnet → Haiku. The warm route pays cache read and output rates. Switching pays input and output rates. The router keeps the cache above the break-even point or when the target exceeds its context guard. Fleet estimates compare switching every request with routing the remote share. Local compute and effort changes are excluded.</p>
 <a href="https://github.com/SativusCrocus/token-router/blob/main/src/pricing.rs">Inspect the bundled rates ↗</a></details>
+</section>
+<section id="walkthrough">
+<small>Product tour &nbsp; / &nbsp; Architecture and demo</small>
+<h2>Follow a request</h2>
+<p>See when a model switch pays off, how the proxy protects a warm prefix and where to find the cost receipt.</p>
+<video controls playsinline preload="none" poster="poster.jpg" width="1280" height="720" aria-label="Token-router product walkthrough">
+<source src="walkthrough.mp4" type="video/mp4">
+<track default kind="captions" src="captions.vtt" srclang="en" label="English">
+</video>
+<div class="row"><a href="walkthrough.mp4" download>Download the tour ↓</a><a href="transcript.html">Read the transcript →</a></div>
 </section>
 <section id="start"><small>02 &nbsp; / &nbsp; Quickstart</small><h2>Run it locally</h2>
 <p>Clone the <a href="https://github.com/SativusCrocus/token-router">repository</a> and open its root with Rust and Cargo installed. Start the proxy, then configure your client in a second terminal. Dry runs still send billable requests upstream.</p>
